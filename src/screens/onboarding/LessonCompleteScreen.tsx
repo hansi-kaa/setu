@@ -1,34 +1,125 @@
 /**
- * PLACEHOLDER — Member 4 builds this screen. Route: ROUTES.lessonComplete(id).
- * The reader navigates here with state: LessonCompleteState { lessonId, xpEarned, correct, total }.
- * Spec: celebrateBig() on mount, Mascot "cheer", stat cards (XP with useCountUp, accuracy %),
- * "Continue" → ROUTES.home.
+ * Lesson complete — Route: ROUTES.lessonComplete(id).
+ * The Reader navigates here with state: LessonCompleteState { lessonId, xpEarned, correct, total }.
+ * Confetti, cheering mascot, XP count-up, accuracy %, "N terms moved to English", CONTINUE -> Home.
+ *
+ * "Moved to English" = terms of THIS lesson whose English score is now above 0.6
+ * (the point where sentences are shown at level 5, almost fully English).
  */
-import { useEffect } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { Button, Mascot, Screen } from '../../components'
+import { useChapter, useProgress } from '../../api/queries'
+import { Button, Card, Mascot, Screen } from '../../components'
 import { useCountUp } from '../../hooks/useCountUp'
-import { celebrateBig } from '../../lib/confetti'
+import { celebrateBig, stopConfetti } from '../../lib/confetti'
+import { t } from '../../lib/i18n'
 import { ROUTES } from '../../routes'
 import type { LessonCompleteState } from '../../routes'
+import { useAppStore } from '../../store/useAppStore'
+
+const ENGLISH_THRESHOLD = 0.6
 
 export function LessonCompleteScreen() {
   const navigate = useNavigate()
-  const state = (useLocation().state ?? { xpEarned: 0, correct: 0, total: 0 }) as Partial<LessonCompleteState>
-  const xp = useCountUp(state.xpEarned ?? 0, { delay: 300 })
+  const state = (useLocation().state ?? {}) as Partial<LessonCompleteState>
+  const lang = useAppStore((s) => s.language)
+  const reduceMotion = useReducedMotion()
 
-  useEffect(() => celebrateBig(), [])
+  const { data: chapter } = useChapter()
+  const { data: progress } = useProgress()
+
+  const total = state.total ?? 0
+  const correct = state.correct ?? 0
+  const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0
+
+  // Terms taught in this lesson that the student now handles in English.
+  const movedTerms = useMemo(() => {
+    const lesson = chapter?.lessons.find((l) => l.id === state.lessonId)
+    if (!lesson || !progress) return []
+    const ids = new Set(lesson.paragraphs.flatMap((p) => p.sentences.flatMap((s) => s.terms)))
+    return progress.terms
+      .filter((tp) => ids.has(tp.term_id) && tp.english_score > ENGLISH_THRESHOLD)
+      .map((tp) => chapter?.glossary.find((g) => g.id === tp.term_id)?.en ?? tp.term_id)
+  }, [chapter, progress, state.lessonId])
+
+  const xpShown = useCountUp(state.xpEarned ?? 0, { delay: 400 })
+  const accShown = useCountUp(accuracy, { delay: 600, duration: 1000 })
+  const movedShown = useCountUp(movedTerms.length, { delay: 800, duration: 700 })
+
+  useEffect(() => {
+    celebrateBig()
+    return () => stopConfetti()
+  }, [])
+
+  const pop = (delay: number) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, scale: 0.8, y: 20 },
+          animate: { opacity: 1, scale: 1, y: 0 },
+          transition: { delay, type: 'spring' as const, stiffness: 220, damping: 16 },
+        }
 
   return (
-    <Screen action={<Button fullWidth size="lg" onClick={() => navigate(ROUTES.home, { replace: true })}>Continue</Button>}>
-      <div className="flex flex-col items-center gap-4 pt-10 text-center">
-        <Mascot pose="cheer" size={160} />
+    <Screen
+      action={
+        <Button fullWidth size="lg" onClick={() => navigate(ROUTES.home, { replace: true })}>
+          {t('continue', lang)}
+        </Button>
+      }
+    >
+      <div className="flex flex-col items-center gap-3 pt-4 text-center">
+        <motion.div
+          initial={reduceMotion ? false : { scale: 0.4, rotate: -10, opacity: 0 }}
+          animate={{ scale: 1, rotate: 0, opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 160, damping: 10 }}
+        >
+          <Mascot pose={accuracy >= 50 ? 'cheer' : 'happy'} size={170} />
+        </motion.div>
+
         <h1 className="text-3xl font-extrabold text-xp-dark">Lesson complete!</h1>
-        <p className="text-2xl font-extrabold">+{xp} XP</p>
-        <p className="text-muted">
-          {state.correct}/{state.total} correct · [Placeholder — Member 4]
-        </p>
+        <p className="text-base text-muted">{t('correctTitle', lang)}</p>
       </div>
+
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        <motion.div {...pop(0.3)} className="h-full">
+          <Card className="h-full text-center">
+            <p className="text-base font-bold text-xp-dark">XP</p>
+            <p data-testid="xp-earned" className="text-4xl font-extrabold text-xp-dark">
+              +{xpShown}
+            </p>
+          </Card>
+        </motion.div>
+        <motion.div {...pop(0.45)} className="h-full">
+          <Card className="h-full text-center">
+            <p className="text-base font-bold text-info-dark">Accuracy</p>
+            <p data-testid="accuracy" className="text-4xl font-extrabold text-info-dark">
+              {accShown}%
+            </p>
+            <p className="text-base text-muted">
+              {correct}/{total}
+            </p>
+          </Card>
+        </motion.div>
+      </div>
+
+      <motion.div {...pop(0.6)} className="mt-3">
+        <Card className="border-primary bg-primary-soft text-center">
+          <p data-testid="terms-moved" className="text-3xl font-extrabold text-primary-dark">
+            {movedShown} {movedShown === 1 ? 'term' : 'terms'} moved to English
+          </p>
+          {movedTerms.length > 0 && (
+            <div className="mt-2 flex flex-wrap justify-center gap-2">
+              {movedTerms.slice(0, 6).map((name) => (
+                <span key={name} className="rounded-full bg-white px-3 py-1 text-base font-bold text-primary-dark">
+                  {name}
+                </span>
+              ))}
+            </div>
+          )}
+        </Card>
+      </motion.div>
     </Screen>
   )
 }
