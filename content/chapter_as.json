@@ -1,0 +1,228 @@
+{
+  "chapter_id": "phy11_laws_of_motion",
+  "language": "as",
+  "glossary": [
+    {
+      "id": "force",
+      "en": "force",
+      "hi": "बल",
+      "mr": "बल",
+      "as": "বল"
+    },
+    {
+      "id": "velocity",
+      "en": "velocity",
+      "hi": "वेग",
+      "mr": "वेग",
+      "as": "বেগ"
+    },
+    {
+      "id": "inertia",
+      "en": "inertia",
+      "hi": "जड़त्व",
+      "mr": "जडत्व",
+      "as": "জড়তা"
+    },
+    {
+      "id": "mass",
+      "en": "mass",
+      "hi": "द्रव्यमान",
+      "mr": "वस्तुमान",
+      "as": "ভৰ"
+    },
+    {
+      "id": "net_force",
+      "en": "net force",
+      "hi": "नेट बल",
+      "mr": "निव्वळ बल",
+      "as": "লব্ধ বল"
+    },
+    {
+      "id": "momentum",
+      "en": "momentum",
+      "hi": "संवेग",
+      "mr": "संवेग",
+      "as": "ভৰবেগ"
+    },
+    {
+      "id": "acceleration",
+      "en": "acceleration",
+      "hi": "त्वरण",
+      "mr": "त्वरण",
+      "as": "ত্বৰণ"
+    },
+    {
+      "id": "friction",
+      "en": "friction",
+      "hi": "घर्षण",
+      "mr": "घर्षण",
+      "as": "ঘৰ্ষণ"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": {
+        "en": "Force",
+        "hi": "बल",
+        "mr": "बल",
+        "as": "বল"
+      },
+      "paragraphs": [
+        {
+          "id": "l1p1",
+          "sentences": [
+            {
+              "id": "l1p1s1",
+              "terms": [
+                "force"
+              ],
+              "levels": {
+                "1": "কোনো বস্তুৰ ওপৰত প্ৰয়োগ কৰা ঠেলা বা টানকে বল বোলে।",
+                "2": "কোনো বস্তুৰ ওপৰত প্ৰয়োগ কৰা ঠেলা (push) বা টানকে (pull) বল (force) বোলে।",
+                "3": "কোনো object ৰ ওপৰত প্ৰয়োগ কৰা push বা pull ক force বোলে।",
+                "4": "A force (বল) is a push (ঠেলা) or a pull (টান) on an object.",
+                "5": "A force is a push or a pull on an object.",
+                "6": "A force is a push or a pull acting on an object."
+              },
+              "glosses": {
+                "force": "বল"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p1s2",
+              "terms": [
+                "force"
+              ],
+              "levels": {
+                "1": "বলে কোনো বস্তুৰ দ্ৰুতি বা গতিৰ দিশ সলনি কৰিব পাৰে।",
+                "2": "বলে (force) কোনো বস্তুৰ দ্ৰুতি (speed) বা গতিৰ দিশ (direction) সলনি কৰিব পাৰে।",
+                "3": "Force এ কোনো body ৰ speed বা direction সলনি কৰিব পাৰে।",
+                "4": "A force (বল) can change the speed (দ্ৰুতি) or direction (দিশ) of a body.",
+                "5": "A force can change how fast a body moves or which way it moves.",
+                "6": "A force can change the speed or the direction of motion of a body."
+              },
+              "glosses": {
+                "force": "বল"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l1p1q1",
+              "type": "subject",
+              "lang": "as",
+              "text": "বল কি?",
+              "options": [
+                "কেৱল ঠেলা",
+                "ঠেলা বা টান",
+                "কেৱল গতি"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "force"
+              ],
+              "explanation": "বল হৈছে বস্তুৰ ওপৰত প্ৰয়োগ কৰা ঠেলা বা টান।"
+            },
+            {
+              "id": "l1p1q2",
+              "type": "english",
+              "lang": "en",
+              "text": "What can a force change?",
+              "options": [
+                "Only the colour of a body",
+                "The speed or direction of a body",
+                "Nothing at all"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "force"
+              ],
+              "explanation": "A force can change the speed or the direction of a body."
+            }
+          ]
+        },
+        {
+          "id": "l1p2",
+          "sentences": [
+            {
+              "id": "l1p2s1",
+              "terms": [
+                "inertia"
+              ],
+              "levels": {
+                "1": "স্থিৰ অৱস্থা বা সুষম গতিৰ পৰিৱৰ্তনত বাধা দিয়া বস্তুৰ প্ৰৱণতাক জড়তা বোলে।",
+                "2": "স্থিৰ অৱস্থা (rest) বা সুষম গতিৰ (uniform motion) পৰিৱৰ্তনত বাধা দিয়া বস্তুৰ প্ৰৱণতাক জড়তা (inertia) বোলে।",
+                "3": "Body ৰ rest বা uniform motion ৰ state সলনি হোৱাত বাধা দিয়া tendency ক inertia বোলে।",
+                "4": "Inertia (জড়তা) is the tendency of a body to resist (বাধা দিয়া) a change in its state of rest or uniform motion.",
+                "5": "Inertia means a body does not want to change whether it is still or moving steadily.",
+                "6": "Inertia is the tendency of a body to resist a change in its state of rest or of uniform motion."
+              },
+              "glosses": {
+                "inertia": "জড়তা"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p2s2",
+              "terms": [
+                "inertia",
+                "mass"
+              ],
+              "levels": {
+                "1": "বস্তু এটাৰ ভৰ যিমানেই বেছি, তাৰ জড়তাও সিমানেই বেছি।",
+                "2": "বস্তু এটাৰ ভৰ (mass) যিমানেই বেছি, তাৰ জড়তাও (inertia) সিমানেই বেছি।",
+                "3": "Body ৰ mass যিমান বেছি, তাৰ inertia ও সিমান বেছি।",
+                "4": "The greater the mass (ভৰ) of a body, the greater is its inertia (জড়তা).",
+                "5": "A body with more mass has more inertia.",
+                "6": "The greater the mass of a body, the greater is its inertia."
+              },
+              "glosses": {
+                "inertia": "জড়তা",
+                "mass": "ভৰ"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l1p2q1",
+              "type": "subject",
+              "lang": "as",
+              "text": "কোনটোৰ জড়তা আটাইতকৈ বেছি হ'ব?",
+              "options": [
+                "ক্ৰিকেট বল",
+                "ট্ৰাক",
+                "পাখি"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "inertia",
+                "mass"
+              ],
+              "explanation": "ট্ৰাকৰ ভৰ আটাইতকৈ বেছি, সেয়ে ইয়াৰ জড়তাও বেছি।"
+            },
+            {
+              "id": "l1p2q2",
+              "type": "english",
+              "lang": "en",
+              "text": "Inertia is the tendency of a body to ___ a change in its state.",
+              "options": [
+                "resist",
+                "speed up",
+                "ignore"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "inertia"
+              ],
+              "explanation": "Inertia means a body resists any change in its state of rest or motion."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

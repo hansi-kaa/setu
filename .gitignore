@@ -8,3 +8,6 @@ dev-dist
 .vercel
 tests/test-results/
 tests/playwright-report/
+__pycache__/
+setu_work/
+setu_answers.csv

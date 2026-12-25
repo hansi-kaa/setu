@@ -1,0 +1,582 @@
+{
+  "chapter_id": "phy11_laws_of_motion",
+  "language": "hi",
+  "glossary": [
+    {
+      "id": "force",
+      "en": "force",
+      "hi": "बल",
+      "mr": "बल",
+      "as": "বল"
+    },
+    {
+      "id": "velocity",
+      "en": "velocity",
+      "hi": "वेग",
+      "mr": "वेग",
+      "as": "বেগ"
+    },
+    {
+      "id": "inertia",
+      "en": "inertia",
+      "hi": "जड़त्व",
+      "mr": "जडत्व",
+      "as": "জড়তা"
+    },
+    {
+      "id": "mass",
+      "en": "mass",
+      "hi": "द्रव्यमान",
+      "mr": "वस्तुमान",
+      "as": "ভৰ"
+    },
+    {
+      "id": "net_force",
+      "en": "net force",
+      "hi": "नेट बल",
+      "mr": "निव्वळ बल",
+      "as": "লব্ধ বল"
+    },
+    {
+      "id": "momentum",
+      "en": "momentum",
+      "hi": "संवेग",
+      "mr": "संवेग",
+      "as": "ভৰবেগ"
+    },
+    {
+      "id": "acceleration",
+      "en": "acceleration",
+      "hi": "त्वरण",
+      "mr": "त्वरण",
+      "as": "ত্বৰণ"
+    },
+    {
+      "id": "friction",
+      "en": "friction",
+      "hi": "घर्षण",
+      "mr": "घर्षण",
+      "as": "ঘৰ্ষণ"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": {
+        "en": "Force",
+        "hi": "बल",
+        "mr": "बल",
+        "as": "বল"
+      },
+      "paragraphs": [
+        {
+          "id": "l1p1",
+          "sentences": [
+            {
+              "id": "l1p1s1",
+              "terms": [
+                "force"
+              ],
+              "levels": {
+                "1": "किसी वस्तु पर लगने वाले धक्के या खिंचाव को बल कहते हैं।",
+                "2": "किसी वस्तु पर लगने वाले धक्के (push) या खिंचाव (pull) को बल (force) कहते हैं।",
+                "3": "किसी object पर लगने वाला push या pull, force कहलाता है।",
+                "4": "A force (बल) is a push (धक्का) or a pull (खिंचाव) on an object.",
+                "5": "A force is a push or a pull on an object.",
+                "6": "A force is a push or a pull acting on an object."
+              },
+              "glosses": {
+                "force": "बल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p1s2",
+              "terms": [
+                "force"
+              ],
+              "levels": {
+                "1": "बल किसी पिंड की चाल या उसकी गति की दिशा बदल सकता है।",
+                "2": "बल (force) किसी पिंड की चाल (speed) या गति की दिशा (direction) बदल सकता है।",
+                "3": "Force किसी body की speed या direction बदल सकता है।",
+                "4": "A force (बल) can change the speed (चाल) or direction (दिशा) of a body.",
+                "5": "A force can change how fast a body moves or which way it moves.",
+                "6": "A force can change the speed or the direction of motion of a body."
+              },
+              "glosses": {
+                "force": "बल"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l1p1q1",
+              "type": "subject",
+              "lang": "hi",
+              "text": "बल क्या है?",
+              "options": [
+                "केवल धक्का",
+                "धक्का या खिंचाव",
+                "केवल गति"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "force"
+              ],
+              "explanation": "बल किसी वस्तु पर लगने वाला धक्का या खिंचाव है।"
+            },
+            {
+              "id": "l1p1q2",
+              "type": "english",
+              "lang": "en",
+              "text": "What can a force change?",
+              "options": [
+                "Only the colour of a body",
+                "The speed or direction of a body",
+                "Nothing at all"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "force"
+              ],
+              "explanation": "A force can change the speed or the direction of a body."
+            }
+          ]
+        },
+        {
+          "id": "l1p2",
+          "sentences": [
+            {
+              "id": "l1p2s1",
+              "terms": [
+                "inertia"
+              ],
+              "levels": {
+                "1": "किसी पिंड की अपनी विराम या एकसमान गति की अवस्था में परिवर्तन का विरोध करने की प्रवृत्ति को जड़त्व कहते हैं।",
+                "2": "किसी पिंड की विराम (rest) या एकसमान गति (uniform motion) की अवस्था में परिवर्तन का विरोध करने की प्रवृत्ति को जड़त्व (inertia) कहते हैं।",
+                "3": "Body की rest या uniform motion की state बदलने का विरोध करने की tendency को inertia कहते हैं।",
+                "4": "Inertia (जड़त्व) is the tendency of a body to resist (विरोध करना) a change in its state of rest or uniform motion.",
+                "5": "Inertia means a body does not want to change whether it is still or moving steadily.",
+                "6": "Inertia is the tendency of a body to resist a change in its state of rest or of uniform motion."
+              },
+              "glosses": {
+                "inertia": "जड़त्व"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p2s2",
+              "terms": [
+                "inertia",
+                "mass"
+              ],
+              "levels": {
+                "1": "किसी पिंड का द्रव्यमान जितना अधिक होता है, उसका जड़त्व भी उतना ही अधिक होता है।",
+                "2": "किसी पिंड का द्रव्यमान (mass) जितना अधिक होता है, उसका जड़त्व (inertia) उतना ही अधिक होता है।",
+                "3": "Body का mass जितना ज़्यादा, उसकी inertia उतनी ही ज़्यादा।",
+                "4": "The greater the mass (द्रव्यमान) of a body, the greater its inertia (जड़त्व).",
+                "5": "A body with more mass has more inertia.",
+                "6": "The greater the mass of a body, the greater is its inertia."
+              },
+              "glosses": {
+                "inertia": "जड़त्व",
+                "mass": "द्रव्यमान"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l1p2q1",
+              "type": "subject",
+              "lang": "hi",
+              "text": "किसका जड़त्व सबसे अधिक होगा?",
+              "options": [
+                "क्रिकेट की गेंद",
+                "ट्रक",
+                "पंख"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "inertia",
+                "mass"
+              ],
+              "explanation": "ट्रक का द्रव्यमान सबसे अधिक है, इसलिए उसका जड़त्व भी सबसे अधिक है।"
+            },
+            {
+              "id": "l1p2q2",
+              "type": "english",
+              "lang": "en",
+              "text": "Inertia is the tendency of a body to ___ a change in its state.",
+              "options": [
+                "resist",
+                "speed up",
+                "ignore"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "inertia"
+              ],
+              "explanation": "Inertia means a body resists any change in its state of rest or motion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": {
+        "en": "Newton's first law",
+        "hi": "न्यूटन का प्रथम नियम",
+        "mr": "न्यूटनचा पहिला नियम",
+        "as": "নিউটনৰ প্ৰথম সূত্ৰ"
+      },
+      "paragraphs": [
+        {
+          "id": "l2p1",
+          "sentences": [
+            {
+              "id": "l2p1s1",
+              "terms": [
+                "force"
+              ],
+              "levels": {
+                "1": "कोई पिंड तब तक विराम में या एकसमान गति में रहता है, जब तक उस पर कोई नेट बाहरी बल कार्य नहीं करता।",
+                "2": "कोई पिंड तब तक विराम (rest) में या एकसमान गति (uniform motion) में रहता है, जब तक उस पर कोई नेट बाहरी बल (net external force) कार्य नहीं करता।",
+                "3": "जब तक net external force नहीं लगता, body rest में या uniform motion में ही रहती है।",
+                "4": "A body stays at rest (विराम) or in uniform motion (एकसमान गति) unless a net external force (नेट बाहरी बल) acts on it.",
+                "5": "A body keeps still or keeps moving steadily until an outside force acts on it.",
+                "6": "A body remains at rest or in uniform motion unless a net external force acts on it."
+              },
+              "glosses": {
+                "force": "बल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l2p1s2",
+              "terms": [
+                "inertia"
+              ],
+              "levels": {
+                "1": "इसी कारण न्यूटन के प्रथम नियम को जड़त्व का नियम भी कहते हैं।",
+                "2": "इसी कारण न्यूटन के प्रथम नियम (first law) को जड़त्व का नियम (law of inertia) भी कहते हैं।",
+                "3": "इसलिए Newton के first law को law of inertia भी कहते हैं।",
+                "4": "So Newton's first law (प्रथम नियम) is also called the law of inertia (जड़त्व का नियम).",
+                "5": "So the first law is also called the law of inertia.",
+                "6": "This is why Newton's first law is also called the law of inertia."
+              },
+              "glosses": {
+                "inertia": "जड़त्व"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l2p1q1",
+              "type": "subject",
+              "lang": "hi",
+              "text": "चलती बस अचानक रुकने पर यात्री आगे की ओर क्यों झुकते हैं?",
+              "options": [
+                "गति के जड़त्व के कारण",
+                "गुरुत्व के कारण",
+                "घर्षण के कारण"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "inertia"
+              ],
+              "explanation": "यात्रियों का शरीर गति में रहना चाहता है — यह गति का जड़त्व है।"
+            },
+            {
+              "id": "l2p1q2",
+              "type": "english",
+              "lang": "en",
+              "text": "Newton's first law is also called the law of ___.",
+              "options": [
+                "gravity",
+                "inertia",
+                "momentum"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "inertia"
+              ],
+              "explanation": "The first law describes inertia, so it is called the law of inertia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": {
+        "en": "Momentum",
+        "hi": "संवेग",
+        "mr": "संवेग",
+        "as": "ভৰবেগ"
+      },
+      "paragraphs": [
+        {
+          "id": "l3p1",
+          "sentences": [
+            {
+              "id": "l3p1s1",
+              "terms": [
+                "momentum",
+                "mass",
+                "velocity"
+              ],
+              "levels": {
+                "1": "किसी पिंड के द्रव्यमान और वेग के गुणनफल को उसका संवेग कहते हैं।",
+                "2": "किसी पिंड के द्रव्यमान (mass) और वेग (velocity) के गुणनफल (product) को उसका संवेग (momentum) कहते हैं।",
+                "3": "Body के mass और velocity का product उसका momentum होता है।",
+                "4": "Momentum (संवेग) of a body is the product (गुणनफल) of its mass (द्रव्यमान) and velocity (वेग).",
+                "5": "Momentum is mass multiplied by velocity.",
+                "6": "Momentum of a body is defined as the product of its mass and velocity."
+              },
+              "glosses": {
+                "momentum": "संवेग",
+                "mass": "द्रव्यमान",
+                "velocity": "वेग"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l3p1s2",
+              "terms": [
+                "momentum"
+              ],
+              "levels": {
+                "1": "संवेग एक सदिश राशि है और इसका SI मात्रक किग्रा मी/से है।",
+                "2": "संवेग (momentum) एक सदिश राशि (vector quantity) है और इसका SI मात्रक (unit) kg m/s है।",
+                "3": "Momentum एक vector quantity है और इसकी SI unit kg m/s है।",
+                "4": "Momentum (संवेग) is a vector quantity (सदिश राशि); its SI unit (मात्रक) is kg m/s.",
+                "5": "Momentum has a direction, and it is measured in kg m/s.",
+                "6": "Momentum is a vector quantity and its SI unit is kg m/s."
+              },
+              "glosses": {
+                "momentum": "संवेग"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l3p1q1",
+              "type": "subject",
+              "lang": "hi",
+              "text": "संवेग का सूत्र क्या है?",
+              "options": [
+                "p = m × v",
+                "p = m + v",
+                "p = m ÷ v"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "momentum"
+              ],
+              "explanation": "संवेग = द्रव्यमान × वेग, अर्थात p = m × v।"
+            },
+            {
+              "id": "l3p1q2",
+              "type": "english",
+              "lang": "en",
+              "text": "What is the SI unit of momentum?",
+              "options": [
+                "kg m/s",
+                "N",
+                "m/s²"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "momentum"
+              ],
+              "explanation": "Momentum = mass × velocity, so its unit is kg × m/s."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": {
+        "en": "Newton's second law",
+        "hi": "न्यूटन का द्वितीय नियम",
+        "mr": "न्यूटनचा दुसरा नियम",
+        "as": "নিউটনৰ দ্বিতীয় সূত্ৰ"
+      },
+      "paragraphs": [
+        {
+          "id": "l4p1",
+          "sentences": [
+            {
+              "id": "l4p1s1",
+              "terms": [
+                "momentum",
+                "force"
+              ],
+              "levels": {
+                "1": "किसी पिंड के संवेग में परिवर्तन की दर लगाए गए बल के अनुक्रमानुपाती होती है।",
+                "2": "किसी पिंड के संवेग (momentum) में परिवर्तन की दर (rate of change) लगाए गए बल (applied force) के अनुक्रमानुपाती (directly proportional) होती है।",
+                "3": "Momentum के change की rate, applied force के directly proportional होती है।",
+                "4": "The rate of change (परिवर्तन की दर) of momentum (संवेग) is directly proportional (अनुक्रमानुपाती) to the applied force (बल).",
+                "5": "The faster momentum changes, the bigger the force.",
+                "6": "The rate of change of momentum of a body is directly proportional to the applied force."
+              },
+              "glosses": {
+                "momentum": "संवेग",
+                "force": "बल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l4p1s2",
+              "terms": [
+                "mass"
+              ],
+              "levels": {
+                "1": "नियत द्रव्यमान वाले पिंड के लिए इससे F = ma प्राप्त होता है।",
+                "2": "नियत द्रव्यमान (constant mass) वाले पिंड के लिए इससे F = ma प्राप्त होता है, जहाँ a त्वरण (acceleration) है।",
+                "3": "Constant mass वाली body के लिए इससे F = ma मिलता है।",
+                "4": "For constant mass (नियत द्रव्यमान), this gives F = ma, where a is acceleration (त्वरण).",
+                "5": "If mass stays the same, force equals mass times acceleration.",
+                "6": "For a body of constant mass, this gives F = ma."
+              },
+              "glosses": {
+                "mass": "द्रव्यमान"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l4p1q1",
+              "type": "subject",
+              "lang": "hi",
+              "text": "यदि द्रव्यमान 2 kg और त्वरण 3 m/s² हो, तो बल कितना होगा?",
+              "options": [
+                "5 N",
+                "6 N",
+                "1.5 N"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "force",
+                "mass",
+                "acceleration"
+              ],
+              "explanation": "F = m × a = 2 × 3 = 6 N।"
+            },
+            {
+              "id": "l4p1q2",
+              "type": "english",
+              "lang": "en",
+              "text": "In F = ma, what does 'a' stand for?",
+              "options": [
+                "area",
+                "acceleration",
+                "amplitude"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "acceleration"
+              ],
+              "explanation": "'a' is the acceleration of the body."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": {
+        "en": "Friction",
+        "hi": "घर्षण",
+        "mr": "घर्षण",
+        "as": "ঘৰ্ষণ"
+      },
+      "paragraphs": [
+        {
+          "id": "l5p1",
+          "sentences": [
+            {
+              "id": "l5p1s1",
+              "terms": [
+                "friction",
+                "force"
+              ],
+              "levels": {
+                "1": "घर्षण वह बल है जो संपर्क में रखी दो सतहों के बीच सापेक्ष गति का विरोध करता है।",
+                "2": "घर्षण (friction) वह बल (force) है जो संपर्क (contact) में रखी दो सतहों (surfaces) के बीच सापेक्ष गति (relative motion) का विरोध करता है।",
+                "3": "Friction वह force है जो contact में दो surfaces के बीच relative motion का विरोध करता है।",
+                "4": "Friction (घर्षण) is a force that opposes (विरोध करता है) relative motion between two surfaces (सतहें) in contact.",
+                "5": "Friction is a force that slows down two surfaces rubbing against each other.",
+                "6": "Friction is a force that opposes the relative motion between two surfaces in contact."
+              },
+              "glosses": {
+                "friction": "घर्षण",
+                "force": "बल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l5p1s2",
+              "terms": [
+                "friction"
+              ],
+              "levels": {
+                "1": "घर्षण के बिना हम ज़मीन पर चल भी नहीं सकते।",
+                "2": "घर्षण (friction) के बिना हम ज़मीन (ground) पर चल (walk) भी नहीं सकते।",
+                "3": "Friction के बिना हम ground पर walk भी नहीं कर सकते।",
+                "4": "Without friction (घर्षण), we could not even walk (चलना) on the ground.",
+                "5": "We need friction to walk.",
+                "6": "Without friction, we could not even walk on the ground."
+              },
+              "glosses": {
+                "friction": "घर्षण"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l5p1q1",
+              "type": "subject",
+              "lang": "hi",
+              "text": "घर्षण किसका विरोध करता है?",
+              "options": [
+                "सापेक्ष गति का",
+                "द्रव्यमान का",
+                "रंग का"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "friction"
+              ],
+              "explanation": "घर्षण संपर्क में रखी सतहों की सापेक्ष गति का विरोध करता है।"
+            },
+            {
+              "id": "l5p1q2",
+              "type": "english",
+              "lang": "en",
+              "text": "Without friction, we could not ___.",
+              "options": [
+                "sleep",
+                "walk",
+                "see"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "friction"
+              ],
+              "explanation": "Our feet need friction to push against the ground."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+lesson_id,lesson_title_en,lesson_title_hi,lesson_title_mr,lesson_title_as,paragraph,en,hi_official,mr_official,as_official
+l1,Force,बल,बल,বল,1,A force is a push or a pull acting on an object.,,,
+l1,Force,बल,बल,বল,1,A force can change the speed or the direction of motion of a body.,,,
+l1,Force,बल,बल,বল,2,Inertia is the tendency of a body to resist a change in its state of rest or of uniform motion.,,,
+l1,Force,बल,बल,বল,2,"The greater the mass of a body, the greater is its inertia.",,,
+l2,Newton's first law,न्यूटन का प्रथम नियम,न्यूटनचा पहिला नियम,নিউটনৰ প্ৰথম সূত্ৰ,1,A body remains at rest or in uniform motion unless a net external force acts on it.,,,
+l2,Newton's first law,न्यूटन का प्रथम नियम,न्यूटनचा पहिला नियम,নিউটনৰ প্ৰথম সূত্ৰ,1,This is why Newton's first law is also called the law of inertia.,,,
+l3,Momentum,संवेग,संवेग,ভৰবেগ,1,Momentum of a body is defined as the product of its mass and velocity.,,,
+l3,Momentum,संवेग,संवेग,ভৰবেগ,1,Momentum is a vector quantity and its SI unit is kg m/s.,,,
+l4,Newton's second law,न्यूटन का द्वितीय नियम,न्यूटनचा दुसरा नियम,নিউটনৰ দ্বিতীয় সূত্ৰ,1,The rate of change of momentum of a body is directly proportional to the applied force.,,,
+l4,Newton's second law,न्यूटन का द्वितीय नियम,न्यूटनचा दुसरा नियम,নিউটনৰ দ্বিতীয় সূত্ৰ,1,"For a body of constant mass, this gives F = ma.",,,
+l5,Friction,घर्षण,घर्षण,ঘৰ্ষণ,1,Friction is a force that opposes the relative motion between two surfaces in contact.,,,
+l5,Friction,घर्षण,घर्षण,ঘৰ্ষণ,1,"Without friction, we could not even walk on the ground.",,,
