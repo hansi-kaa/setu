@@ -34,8 +34,8 @@
       "id": "net_force",
       "en": "net force",
       "hi": "नेट बल",
-      "mr": "निव्वळ बल",
-      "as": "লব্ধ বল"
+      "mr": "परिणामी बल",
+      "as": "মুঠ বল"
     },
     {
       "id": "momentum",
@@ -153,8 +153,8 @@
                 "inertia"
               ],
               "levels": {
-                "1": "স্থিৰ অৱস্থা বা সুষম গতিৰ পৰিৱৰ্তনত বাধা দিয়া বস্তুৰ প্ৰৱণতাক জড়তা বোলে।",
-                "2": "স্থিৰ অৱস্থা (rest) বা সুষম গতিৰ (uniform motion) পৰিৱৰ্তনত বাধা দিয়া বস্তুৰ প্ৰৱণতাক জড়তা (inertia) বোলে।",
+                "1": "স্থিতিশীল অৱস্থা বা সুষম গতিৰ পৰিৱৰ্তনত বাধা দিয়া বস্তুৰ প্ৰৱণতাক জড়তা বোলে।",
+                "2": "স্থিতিশীল অৱস্থা (rest) বা সুষম গতিৰ (uniform motion) পৰিৱৰ্তনত বাধা দিয়া বস্তুৰ প্ৰৱণতাক জড়তা (inertia) বোলে।",
                 "3": "Body ৰ rest বা uniform motion ৰ state সলনি হোৱাত বাধা দিয়া tendency ক inertia বোলে।",
                 "4": "Inertia (জড়তা) is the tendency of a body to resist (বাধা দিয়া) a change in its state of rest or uniform motion.",
                 "5": "Inertia means a body does not want to change whether it is still or moving steadily.",

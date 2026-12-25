@@ -106,16 +106,16 @@ Now do this:
 
 **Marathi**
 
-- L1: एखाद्या वस्तूवर कार्य करणारे निव्वळ बल तिच्या संवेगातील बदलाच्या दराइतके असते.
-- L2: एखाद्या वस्तूवर कार्य करणारे निव्वळ बल (net force) तिच्या संवेगातील (momentum) बदलाच्या दराइतके (rate of change) असते.
+- L1: एखाद्या वस्तूवर कार्य करणारे परिणामी बल तिच्या संवेगातील बदलाच्या दराइतके असते.
+- L2: एखाद्या वस्तूवर कार्य करणारे परिणामी बल (net force) तिच्या संवेगातील (momentum) बदलाच्या दराइतके (rate of change) असते.
 - L3: एखाद्या body वर कार्य करणारा net force तिच्या momentum च्या rate of change इतका असतो.
-- L4: The net force (निव्वळ बल) acting on a body is equal to the rate of change (बदलाचा दर) of its momentum (संवेग).
+- L4: The net force (परिणामी बल) acting on a body is equal to the rate of change (बदलाचा दर) of its momentum (संवेग).
 - L5: The net force on a body equals the rate of change of its momentum.
 
 **Assamese**
 
-- L1: কোনো বস্তুৰ ওপৰত ক্ৰিয়া কৰা লব্ধ বল তাৰ ভৰবেগৰ পৰিৱৰ্তনৰ হাৰৰ সমান।
-- L2: কোনো বস্তুৰ ওপৰত ক্ৰিয়া কৰা লব্ধ বল (net force) তাৰ ভৰবেগৰ (momentum) পৰিৱৰ্তনৰ হাৰৰ (rate of change) সমান।
+- L1: কোনো বস্তুৰ ওপৰত ক্ৰিয়া কৰা মুঠ বল তাৰ ভৰবেগৰ পৰিৱৰ্তনৰ হাৰৰ সমান।
+- L2: কোনো বস্তুৰ ওপৰত ক্ৰিয়া কৰা মুঠ বল (net force) তাৰ ভৰবেগৰ (momentum) পৰিৱৰ্তনৰ হাৰৰ (rate of change) সমান।
 - L3: এটা body ৰ ওপৰত act কৰা net force তাৰ momentum ৰ rate of change ৰ সমান।
-- L4: The net force (লব্ধ বল) acting on a body is equal to the rate of change (পৰিৱৰ্তনৰ হাৰ) of its momentum (ভৰবেগ).
+- L4: The net force (মুঠ বল) acting on a body is equal to the rate of change (পৰিৱৰ্তনৰ হাৰ) of its momentum (ভৰবেগ).
 - L5: The net force on a body equals the rate of change of its momentum.

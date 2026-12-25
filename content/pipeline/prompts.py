@@ -22,8 +22,8 @@ EXAMPLE_EN = "The net force acting on a body is equal to the rate of change of i
 
 _TERMS = {
     "hi": [("net force", "नेट बल"), ("momentum", "संवेग")],
-    "mr": [("net force", "निव्वळ बल"), ("momentum", "संवेग")],
-    "as": [("net force", "লব্ধ বল"), ("momentum", "ভৰবেগ")],
+    "mr": [("net force", "परिणामी बल"), ("momentum", "संवेग")],
+    "as": [("net force", "মুঠ বল"), ("momentum", "ভৰবেগ")],
 }
 
 EXAMPLE_OUT = {
@@ -34,16 +34,16 @@ EXAMPLE_OUT = {
         4: "The net force (नेट बल) acting on a body is equal to the rate of change (परिवर्तन की दर) of its momentum (संवेग).",
     },
     "mr": {
-        1: "एखाद्या वस्तूवर कार्य करणारे निव्वळ बल तिच्या संवेगातील बदलाच्या दराइतके असते.",
-        2: "एखाद्या वस्तूवर कार्य करणारे निव्वळ बल (net force) तिच्या संवेगातील (momentum) बदलाच्या दराइतके (rate of change) असते.",
+        1: "एखाद्या वस्तूवर कार्य करणारे परिणामी बल तिच्या संवेगातील बदलाच्या दराइतके असते.",
+        2: "एखाद्या वस्तूवर कार्य करणारे परिणामी बल (net force) तिच्या संवेगातील (momentum) बदलाच्या दराइतके (rate of change) असते.",
         3: "एखाद्या body वर कार्य करणारा net force तिच्या momentum च्या rate of change इतका असतो.",
-        4: "The net force (निव्वळ बल) acting on a body is equal to the rate of change (बदलाचा दर) of its momentum (संवेग).",
+        4: "The net force (परिणामी बल) acting on a body is equal to the rate of change (बदलाचा दर) of its momentum (संवेग).",
     },
     "as": {
-        1: "কোনো বস্তুৰ ওপৰত ক্ৰিয়া কৰা লব্ধ বল তাৰ ভৰবেগৰ পৰিৱৰ্তনৰ হাৰৰ সমান।",
-        2: "কোনো বস্তুৰ ওপৰত ক্ৰিয়া কৰা লব্ধ বল (net force) তাৰ ভৰবেগৰ (momentum) পৰিৱৰ্তনৰ হাৰৰ (rate of change) সমান।",
+        1: "কোনো বস্তুৰ ওপৰত ক্ৰিয়া কৰা মুঠ বল তাৰ ভৰবেগৰ পৰিৱৰ্তনৰ হাৰৰ সমান।",
+        2: "কোনো বস্তুৰ ওপৰত ক্ৰিয়া কৰা মুঠ বল (net force) তাৰ ভৰবেগৰ (momentum) পৰিৱৰ্তনৰ হাৰৰ (rate of change) সমান।",
         3: "এটা body ৰ ওপৰত act কৰা net force তাৰ momentum ৰ rate of change ৰ সমান।",
-        4: "The net force (লব্ধ বল) acting on a body is equal to the rate of change (পৰিৱৰ্তনৰ হাৰ) of its momentum (ভৰবেগ).",
+        4: "The net force (মুঠ বল) acting on a body is equal to the rate of change (পৰিৱৰ্তনৰ হাৰ) of its momentum (ভৰবেগ).",
     },
 }
 for _l in EXAMPLE_OUT:
@@ -77,8 +77,8 @@ Use only facts stated in the paragraph. Reply with JSON only."""
 
 QUESTION_EXAMPLE = {
     "hi": ("किसी पिंड पर लगने वाला नेट बल किसके बराबर होता है?", ["उसके संवेग में परिवर्तन की दर", "उसका संवेग", "उसके द्रव्यमान में परिवर्तन"], "नेट बल = संवेग में परिवर्तन की दर।"),
-    "mr": ("वस्तूवरील निव्वळ बल कशाइतके असते?", ["तिच्या संवेगातील बदलाच्या दराइतके", "तिच्या संवेगाइतके", "तिच्या वस्तुमानातील बदलाइतके"], "निव्वळ बल = संवेगातील बदलाचा दर."),
-    "as": ("বস্তু এটাৰ ওপৰত লব্ধ বল কিহৰ সমান?", ["তাৰ ভৰবেগৰ পৰিৱৰ্তনৰ হাৰ", "তাৰ ভৰবেগ", "তাৰ ভৰৰ পৰিৱৰ্তন"], "লব্ধ বল = ভৰবেগৰ পৰিৱৰ্তনৰ হাৰ।"),
+    "mr": ("वस्तूवरील परिणामी बल कशाइतके असते?", ["तिच्या संवेगातील बदलाच्या दराइतके", "तिच्या संवेगाइतके", "तिच्या वस्तुमानातील बदलाइतके"], "परिणामी बल = संवेगातील बदलाचा दर."),
+    "as": ("বস্তু এটাৰ ওপৰত মুঠ বল কিহৰ সমান?", ["তাৰ ভৰবেগৰ পৰিৱৰ্তনৰ হাৰ", "তাৰ ভৰবেগ", "তাৰ ভৰৰ পৰিৱৰ্তন"], "মুঠ বল = ভৰবেগৰ পৰিৱৰ্তনৰ হাৰ।"),
 }
 
 

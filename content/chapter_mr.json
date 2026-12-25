@@ -34,8 +34,8 @@
       "id": "net_force",
       "en": "net force",
       "hi": "नेट बल",
-      "mr": "निव्वळ बल",
-      "as": "লব্ধ বল"
+      "mr": "परिणामी बल",
+      "as": "মুঠ বল"
     },
     {
       "id": "momentum",
@@ -242,10 +242,10 @@
                 "force"
               ],
               "levels": {
-                "1": "बाह्य निव्वळ बल कार्य करत नाही तोपर्यंत वस्तू विराम अवस्थेत किंवा एकसमान गतीत राहते.",
-                "2": "बाह्य निव्वळ बल (net external force) कार्य करत नाही तोपर्यंत वस्तू विराम (rest) अवस्थेत किंवा एकसमान गतीत (uniform motion) राहते.",
+                "1": "बाह्य असंतुलित बल कार्य करत नाही तोपर्यंत वस्तू विराम अवस्थेत किंवा एकसमान गतीत राहते.",
+                "2": "बाह्य असंतुलित बल (net external force) कार्य करत नाही तोपर्यंत वस्तू विराम (rest) अवस्थेत किंवा एकसमान गतीत (uniform motion) राहते.",
                 "3": "Net external force लागत नाही तोपर्यंत body rest मध्ये किंवा uniform motion मध्येच राहते.",
-                "4": "A body remains at rest (विराम) or in uniform motion (एकसमान गती) unless a net external force (बाह्य निव्वळ बल) acts on it.",
+                "4": "A body remains at rest (विराम) or in uniform motion (एकसमान गती) unless a net external force (बाह्य असंतुलित बल) acts on it.",
                 "5": "A body keeps still or keeps moving steadily until an outside force acts on it.",
                 "6": "A body remains at rest or in uniform motion unless a net external force acts on it."
               },
