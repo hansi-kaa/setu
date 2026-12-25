@@ -1,6 +1,6 @@
 # SETU backend and AI: Round 2 submission notes
 
-Slide-ready material for the five topics the Round 2 rules require from the technical side. Numbers in [brackets] are filled in after deploy and the study.
+Slide-ready material for the five topics the Round 2 rules require from the technical side, plus where the live backend stands. Numbers in [brackets] are not measured yet. Editable copy: https://claude.ai/artifact/Cep6SAFemvkuuz8y5tsLRC
 
 ## 1. Architecture
 
@@ -8,10 +8,10 @@ Slide-ready material for the five topics the Round 2 rules require from the tech
 Phone (React PWA, offline-first)
   │  chapter JSON, audio, answer queue in IndexedDB
   ▼
-FastAPI on Render ──► Gemini Flash (explain, writing dial, page scan)
+FastAPI on Render (live) ──► Gemini 3.5 Flash-Lite, backup 3.6 Flash (explain, writing dial, page scan)
   │   memory-first learner model, cache, rate limit, fallbacks
   ▼
-Supabase Postgres + private storage (students, two scores per term, answers, scans, AI cache)
+Supabase Postgres + private storage, EU West (students, two scores per term, answers, scans, AI cache)
 
 Built once, offline, on Colab: NCERT text → Gemini levels → glossary lock → IndicTrans2 back-translation + LaBSE similarity → native-speaker review → Indic Parler-TTS audio → chapter_<lang>.json
 ```
@@ -25,12 +25,14 @@ Built once, offline, on Colab: NCERT text → Gemini levels → glossary lock �
 | Model | Where | What it does | Guardrail |
 |---|---|---|---|
 | Gemini Flash (google-genai SDK, JSON schema output) | Colab pipeline | Writes levels 1–5 of every sentence, and the questions | Glossary lock, back-translation check, native-speaker review |
-| Gemini Flash | Live: `/explain` | Explains a sentence in the mother tongue, at the student's level, with an Indian everyday example | Official terms passed in; cached per sentence and level |
-| Gemini Flash | Live: `/write` | Improves an exam answer by one step, with a reason per change in the mother tongue, hints, and a 0–10 score | Help fades: rewrite → hints → score only, from one call |
-| Gemini Flash (vision) | Live: `/scan` | Reads a textbook photo, splits sentences, writes levels 1–5 | Glossary lock; one regeneration; nearest valid level; warning label |
+| Gemini 3.5 Flash-Lite, backup 3.6 Flash | Live: `/explain` | Explains a sentence in the mother tongue, at the student's level, with an Indian everyday example | Official terms passed in; cached per sentence and level |
+| Gemini 3.5 Flash-Lite, backup 3.6 Flash | Live: `/write` | Improves an exam answer by one step, with a reason per change in the mother tongue, hints, and a 0–10 score | Help fades: rewrite → hints → score only, from one call |
+| Gemini 3.5 Flash-Lite, backup 3.6 Flash (vision) | Live: `/scan` | Reads a textbook photo, splits sentences, writes levels 1–5 | Glossary lock; one regeneration; nearest valid level; warning label |
 | IndicTrans2 (distilled) | Colab | Back-translates each level to English | Flags meaning drift |
 | LaBSE | Colab | Similarity between back-translation and original | Below threshold → regenerate |
 | Indic Parler-TTS | Colab | Audio for every sentence, including Assamese | Pre-generated, works offline |
+
+Flash-Lite goes first because it answered the health check in 3.1 s, against 10.7 to 18.2 s with 3.6 Flash first. The server tries the models in order (`GEMINI_MODELS` on Render), so a quota or outage on one falls through to the other.
 
 The learner model is deliberately not AI: two scores per term with fixed, explainable rules (+0.15 / −0.20, three answers before "strong", one level step at a time). A judge or teacher can check every level change by hand.
 
@@ -68,4 +70,19 @@ The learner model is deliberately not AI: two scores per term with fixed, explai
   - Move hot state and the cache to Postgres or Redis, then run several stateless instances behind a load balancer.
   - Put chapter files and audio on a CDN.
   - Use a batch API for the content pipeline.
-- **Measured so far.** [requests/s on the free tier], [median explain latency], [scan time for the 2 demo pages], [% of levels passing the glossary lock first time].
+- **Measured so far.** Gemini health check 3.1 s (Flash-Lite first). Still to measure: [requests/s on the free tier], [median explain latency], [scan time for the 2 demo pages], [% of levels passing the glossary lock first time].
+
+## 6. Live status
+
+As of 25 Dec 2026, the backend is live at https://setu-api-bali.onrender.com, and the writing dial works end to end with real Gemini. Explain, Scan and the app's connection through Vercel are not tested yet.
+
+| Part | Status | Evidence |
+| --- | --- | --- |
+| Render deploy | Live | `/health` answers on the free plan |
+| Gemini | Working | `/health/ai`: 3.1 s with Flash-Lite first |
+| Writing dial (`/write`) | Working, real Gemini | "Force is mass multiply acceleration" became "Force is mass multiplied by acceleration", with a Hinglish reason, one hint and score 3 |
+| Supabase | Saving | New student and writing-attempt rows seen in the tables |
+| Pull request 10 | Checks pass, awaiting approval | Backend tests, build and end-to-end checks green |
+| Explain (`/explain`) | Not tested live | [result after a phone test] |
+| Scan (`/scan`) | Not tested live | [time and result for the 2 demo pages] |
+| App through Vercel | Not connected yet | Needs `VITE_API_MODE=real` and `VITE_API_URL` on Vercel |
