@@ -12,7 +12,8 @@ Glossary lock (`backend/app/glossary_lock.py`): levels 1–2 must contain the of
 - They pass the schema and glossary lock. They have **not** been back-translated or scored with LaBSE, and have no audio.
 - Hindi differs from the mock: term tags fixed on `l1p1s2`, `l2p1s1`, `l4p1s1`, `l4p1s2` and three questions; `l1p2s2` L5 reworded.
   As a result no sentence is tagged `net_force` or `velocity` except where the word really appears (`net_force` now appears in none).
-- Glossary terms were **not** verified against the NCERT PDF. Please check `net_force` (नेट बल / निव्वळ बल / লব্ধ বল) first.
+- Hindi: all 8 glossary terms were found in NCERT `khph104.pdf` (read from its legacy-font text, so counts are approximate).
+  `l2p1s1` now says नेट बाह्य बल as the book does. Marathi and Assamese terms are still **unverified**.
 - Known gap in the lock: Hindi `वेग` also matches inside `संवेग`.
 
 Pipeline: [pipeline/README.md](pipeline/README.md). Study analysis: `analysis/study_analysis.ipynb`.

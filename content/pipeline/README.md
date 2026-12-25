@@ -4,6 +4,7 @@ Run in Google Colab, in order. Prompts: [PROMPTS.md](PROMPTS.md). Shared code: `
 
 | Notebook | GPU | Needs (Colab secrets) |
 |---|---|---|
+| 00_extract_books (PDFs to text sheet) | optional | none |
 | 01_load, 02_split_tag | no | none |
 | 03_levels, 05_questions | no | `GEMINI_API_KEY` |
 | 04_checks | yes | `GEMINI_API_KEY`, `HF_TOKEN` |

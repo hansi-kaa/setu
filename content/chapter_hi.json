@@ -242,10 +242,10 @@
                 "force"
               ],
               "levels": {
-                "1": "कोई पिंड तब तक विराम में या एकसमान गति में रहता है, जब तक उस पर कोई नेट बाहरी बल कार्य नहीं करता।",
-                "2": "कोई पिंड तब तक विराम (rest) में या एकसमान गति (uniform motion) में रहता है, जब तक उस पर कोई नेट बाहरी बल (net external force) कार्य नहीं करता।",
+                "1": "कोई पिंड तब तक विराम में या एकसमान गति में रहता है, जब तक उस पर कोई नेट बाह्य बल कार्य नहीं करता।",
+                "2": "कोई पिंड तब तक विराम (rest) में या एकसमान गति (uniform motion) में रहता है, जब तक उस पर कोई नेट बाह्य बल (net external force) कार्य नहीं करता।",
                 "3": "जब तक net external force नहीं लगता, body rest में या uniform motion में ही रहती है।",
-                "4": "A body stays at rest (विराम) or in uniform motion (एकसमान गति) unless a net external force (नेट बाहरी बल) acts on it.",
+                "4": "A body stays at rest (विराम) or in uniform motion (एकसमान गति) unless a net external force (नेट बाह्य बल) acts on it.",
                 "5": "A body keeps still or keeps moving steadily until an outside force acts on it.",
                 "6": "A body remains at rest or in uniform motion unless a net external force acts on it."
               },
