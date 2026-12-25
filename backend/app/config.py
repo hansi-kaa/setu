@@ -34,7 +34,7 @@ import os as _os
 
 # Tried in order; the first model that answers wins. Override with GEMINI_MODELS.
 GEMINI_MODELS = [
-    m.strip() for m in _os.environ.get("GEMINI_MODELS", "gemini-3.5-flash,gemini-2.5-flash").split(",") if m.strip()
+    m.strip() for m in _os.environ.get("GEMINI_MODELS", "gemini-3.5-flash-lite,gemini-3.6-flash").split(",") if m.strip()
 ]
 AI_TIMEOUT_S = float(_os.environ.get("AI_TIMEOUT_S", "20"))  # explain / write
 SCAN_TIMEOUT_S = float(_os.environ.get("SCAN_TIMEOUT_S", "40"))  # each scan step
