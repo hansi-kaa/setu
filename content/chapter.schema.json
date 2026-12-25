@@ -1,0 +1,299 @@
+{
+  "$defs": {
+    "GlossaryEntry": {
+      "properties": {
+        "id": {
+          "examples": [
+            "momentum"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "en": {
+          "examples": [
+            "momentum"
+          ],
+          "title": "En",
+          "type": "string"
+        },
+        "hi": {
+          "default": "",
+          "title": "Hi",
+          "type": "string"
+        },
+        "mr": {
+          "default": "",
+          "title": "Mr",
+          "type": "string"
+        },
+        "as": {
+          "default": "",
+          "title": "As",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "en"
+      ],
+      "title": "GlossaryEntry",
+      "type": "object"
+    },
+    "Lesson": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "examples": [
+            {
+              "en": "Force and inertia",
+              "hi": "बल और जड़त्व"
+            }
+          ],
+          "title": "Title",
+          "type": "object"
+        },
+        "paragraphs": {
+          "items": {
+            "$ref": "#/$defs/Paragraph"
+          },
+          "title": "Paragraphs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "paragraphs"
+      ],
+      "title": "Lesson",
+      "type": "object"
+    },
+    "Paragraph": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "sentences": {
+          "items": {
+            "$ref": "#/$defs/Sentence"
+          },
+          "title": "Sentences",
+          "type": "array"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/Question"
+          },
+          "title": "Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "sentences",
+        "questions"
+      ],
+      "title": "Paragraph",
+      "type": "object"
+    },
+    "Question": {
+      "properties": {
+        "id": {
+          "examples": [
+            "l1p1q1"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "subject",
+            "english"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "lang": {
+          "description": "'hi'/'mr'/'as' for subject questions, 'en' for english ones",
+          "title": "Lang",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "answer_index": {
+          "title": "Answer Index",
+          "type": "integer"
+        },
+        "terms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Terms",
+          "type": "array"
+        },
+        "explanation": {
+          "default": "",
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "lang",
+        "text",
+        "options",
+        "answer_index",
+        "terms"
+      ],
+      "title": "Question",
+      "type": "object"
+    },
+    "Sentence": {
+      "properties": {
+        "id": {
+          "examples": [
+            "l1p1s1"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "terms": {
+          "description": "Glossary term ids in this sentence",
+          "items": {
+            "type": "string"
+          },
+          "title": "Terms",
+          "type": "array"
+        },
+        "levels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "'1'..'6' -> text; '6' is the original English",
+          "title": "Levels",
+          "type": "object"
+        },
+        "glosses": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "term id -> mother-tongue gloss",
+          "title": "Glosses",
+          "type": "object"
+        },
+        "audio": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "'1'..'3' -> audio URL",
+          "title": "Audio",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "levels"
+      ],
+      "title": "Sentence",
+      "type": "object"
+    },
+    "WritingPrompt": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "'en' and mother tongue",
+          "title": "Question",
+          "type": "object"
+        },
+        "model_answer_en": {
+          "title": "Model Answer En",
+          "type": "string"
+        },
+        "terms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Terms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "model_answer_en"
+      ],
+      "title": "WritingPrompt",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "chapter_id": {
+      "examples": [
+        "phy11_laws_of_motion"
+      ],
+      "title": "Chapter Id",
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "hi",
+        "mr",
+        "as"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "glossary": {
+      "items": {
+        "$ref": "#/$defs/GlossaryEntry"
+      },
+      "title": "Glossary",
+      "type": "array"
+    },
+    "lessons": {
+      "items": {
+        "$ref": "#/$defs/Lesson"
+      },
+      "title": "Lessons",
+      "type": "array"
+    },
+    "writing_prompts": {
+      "items": {
+        "$ref": "#/$defs/WritingPrompt"
+      },
+      "title": "Writing Prompts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "chapter_id",
+    "language",
+    "glossary",
+    "lessons"
+  ],
+  "title": "Chapter",
+  "type": "object"
+}

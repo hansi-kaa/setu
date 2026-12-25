@@ -1,0 +1,27 @@
+# Render Blueprint for the SETU backend.
+# Render dashboard -> New -> Blueprint -> pick this repo. Then fill in the
+# secret values it asks for (they are never stored in git).
+services:
+  - type: web
+    name: setu-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false   # e.g. https://your-app.vercel.app,http://localhost:5173
+      - key: TEACHER_KEY
+        sync: false   # protects GET /export/answers

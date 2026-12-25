@@ -1,0 +1,259 @@
+{
+  "chapter_id": "phy11_laws_of_motion",
+  "language": "hi",
+  "glossary": [
+    {
+      "id": "momentum",
+      "en": "momentum",
+      "hi": "संवेग",
+      "mr": "",
+      "as": ""
+    },
+    {
+      "id": "mass",
+      "en": "mass",
+      "hi": "द्रव्यमान",
+      "mr": "",
+      "as": ""
+    },
+    {
+      "id": "velocity",
+      "en": "velocity",
+      "hi": "वेग",
+      "mr": "",
+      "as": ""
+    },
+    {
+      "id": "force",
+      "en": "force",
+      "hi": "बल",
+      "mr": "",
+      "as": ""
+    },
+    {
+      "id": "net_force",
+      "en": "net force",
+      "hi": "कुल बल",
+      "mr": "",
+      "as": ""
+    },
+    {
+      "id": "rate_of_change",
+      "en": "rate of change",
+      "hi": "परिवर्तन की दर",
+      "mr": "",
+      "as": ""
+    },
+    {
+      "id": "acceleration",
+      "en": "acceleration",
+      "hi": "त्वरण",
+      "mr": "",
+      "as": ""
+    },
+    {
+      "id": "product",
+      "en": "product",
+      "hi": "गुणनफल",
+      "mr": "",
+      "as": ""
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l1",
+      "title": {
+        "en": "Newton's second law of motion",
+        "hi": "न्यूटन का गति का दूसरा नियम"
+      },
+      "paragraphs": [
+        {
+          "id": "l1p1",
+          "sentences": [
+            {
+              "id": "l1p1s1",
+              "terms": [
+                "momentum",
+                "mass",
+                "velocity",
+                "product"
+              ],
+              "levels": {
+                "1": "किसी वस्तु का संवेग उसके द्रव्यमान और वेग के गुणनफल के बराबर होता है।",
+                "2": "किसी वस्तु का संवेग (momentum) उसके द्रव्यमान (mass) और वेग (velocity) के गुणनफल (product) के बराबर होता है।",
+                "3": "किसी body का momentum उसके mass और velocity के product के बराबर होता है।",
+                "4": "The momentum (संवेग) of a body is the product (गुणनफल) of its mass (द्रव्यमान) and velocity (वेग).",
+                "5": "Momentum is the product of mass and velocity.",
+                "6": "The momentum of a body is defined as the product of its mass and velocity."
+              },
+              "glosses": {
+                "momentum": "संवेग",
+                "mass": "द्रव्यमान",
+                "velocity": "वेग",
+                "product": "गुणनफल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p1s2",
+              "terms": [
+                "net_force",
+                "momentum",
+                "rate_of_change"
+              ],
+              "levels": {
+                "1": "किसी वस्तु पर कुल बल उसके संवेग में परिवर्तन की दर के बराबर होता है।",
+                "2": "किसी वस्तु पर कुल बल (net force) उसके संवेग (momentum) में परिवर्तन की दर (rate of change) के बराबर होता है।",
+                "3": "किसी body पर net force उसके momentum के rate of change के बराबर होता है।",
+                "4": "The net force on a body is equal to the rate of change (परिवर्तन की दर) of its momentum (संवेग).",
+                "5": "The net force on a body equals the rate of change of its momentum.",
+                "6": "The net force acting on a body is equal to the rate of change of its momentum."
+              },
+              "glosses": {
+                "net_force": "कुल बल",
+                "momentum": "संवेग",
+                "rate_of_change": "परिवर्तन की दर"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l1p1q1",
+              "type": "subject",
+              "lang": "hi",
+              "text": "यदि किसी वस्तु पर कुल बल शून्य है, तो उसका संवेग:",
+              "options": [
+                "बढ़ता है",
+                "घटता है",
+                "नहीं बदलता",
+                "शून्य हो जाता है"
+              ],
+              "answer_index": 2,
+              "terms": [
+                "net_force",
+                "momentum"
+              ],
+              "explanation": "कुल बल = संवेग में परिवर्तन की दर। बल शून्य है, तो संवेग नहीं बदलता।"
+            },
+            {
+              "id": "l1p1q2",
+              "type": "english",
+              "lang": "en",
+              "text": "A 2 kg ball moves at 3 m/s. What is its momentum?",
+              "options": [
+                "6 kg m/s",
+                "1.5 kg m/s",
+                "5 kg m/s",
+                "0 kg m/s"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "momentum",
+                "mass",
+                "velocity"
+              ],
+              "explanation": "Momentum = mass × velocity = 2 × 3 = 6 kg m/s."
+            }
+          ]
+        },
+        {
+          "id": "l1p2",
+          "sentences": [
+            {
+              "id": "l1p2s1",
+              "terms": [
+                "force",
+                "mass",
+                "acceleration",
+                "product"
+              ],
+              "levels": {
+                "1": "स्थिर द्रव्यमान वाली वस्तु के लिए, बल उसके द्रव्यमान और त्वरण के गुणनफल के बराबर होता है।",
+                "2": "स्थिर द्रव्यमान (mass) वाली वस्तु के लिए, बल (force) उसके द्रव्यमान और त्वरण (acceleration) के गुणनफल (product) के बराबर होता है।",
+                "3": "fixed mass वाली body के लिए, force उसके mass और acceleration के product के बराबर होता है।",
+                "4": "For a body of fixed mass (स्थिर द्रव्यमान), the force (बल) is equal to the product (गुणनफल) of its mass and acceleration (त्वरण).",
+                "5": "If the mass does not change, force is the product of mass and acceleration.",
+                "6": "For a body of fixed mass, the force is equal to the product of its mass and acceleration."
+              },
+              "glosses": {
+                "force": "बल",
+                "mass": "द्रव्यमान",
+                "acceleration": "त्वरण",
+                "product": "गुणनफल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p2s2",
+              "terms": [],
+              "levels": {
+                "1": "इसे F = ma के रूप में लिखा जाता है।",
+                "2": "इसे F = ma के रूप में लिखा जाता है।",
+                "3": "इसे F = ma लिखते हैं।",
+                "4": "This is written as F = ma (इसे F = ma लिखते हैं).",
+                "5": "We write this as F = ma.",
+                "6": "This is written as F = ma."
+              },
+              "glosses": {},
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l1p2q1",
+              "type": "subject",
+              "lang": "hi",
+              "text": "5 kg द्रव्यमान की वस्तु पर 10 N बल लगता है। उसका त्वरण कितना होगा?",
+              "options": [
+                "2 m/s²",
+                "50 m/s²",
+                "0.5 m/s²",
+                "15 m/s²"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "force",
+                "mass",
+                "acceleration"
+              ],
+              "explanation": "त्वरण = बल ÷ द्रव्यमान = 10 ÷ 5 = 2 m/s²"
+            },
+            {
+              "id": "l1p2q2",
+              "type": "english",
+              "lang": "en",
+              "text": "In F = ma, what does 'a' stand for?",
+              "options": [
+                "acceleration",
+                "area",
+                "amount",
+                "angle"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "acceleration"
+              ],
+              "explanation": "'a' is acceleration (त्वरण)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "writing_prompts": [
+    {
+      "id": "w1",
+      "question": {
+        "en": "State Newton's second law of motion.",
+        "hi": "न्यूटन का गति का दूसरा नियम लिखिए।"
+      },
+      "model_answer_en": "The rate of change of momentum of a body is equal to the net force acting on it, and the change takes place in the direction of the force.",
+      "terms": [
+        "momentum",
+        "net_force",
+        "rate_of_change"
+      ]
+    }
+  ]
+}

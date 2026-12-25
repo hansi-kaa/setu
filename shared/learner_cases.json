@@ -1,0 +1,160 @@
+{
+  "_note": "Learner-model test cases that mirror frontend src/lib/learner.ts. backend/tests/test_learner_model.py loads this file; the frontend can load it too, so the two models cannot drift.",
+  "target_level": [
+    {
+      "english": 0.0,
+      "english_attempts": 0,
+      "level": 2
+    },
+    {
+      "english": 0.29,
+      "english_attempts": 5,
+      "level": 2
+    },
+    {
+      "english": 0.3,
+      "english_attempts": 0,
+      "level": 4
+    },
+    {
+      "english": 0.6,
+      "english_attempts": 0,
+      "level": 4
+    },
+    {
+      "english": 0.61,
+      "english_attempts": 0,
+      "level": 5
+    },
+    {
+      "english": 0.85,
+      "english_attempts": 5,
+      "level": 5
+    },
+    {
+      "english": 0.9,
+      "english_attempts": 2,
+      "level": 5
+    },
+    {
+      "english": 0.9,
+      "english_attempts": 3,
+      "level": 6
+    },
+    {
+      "english": 1.0,
+      "english_attempts": 3,
+      "level": 6
+    }
+  ],
+  "step_towards": [
+    {
+      "previous": null,
+      "target": 5,
+      "level": 5
+    },
+    {
+      "previous": 2,
+      "target": 5,
+      "level": 3
+    },
+    {
+      "previous": 5,
+      "target": 2,
+      "level": 4
+    },
+    {
+      "previous": 4,
+      "target": 4,
+      "level": 4
+    },
+    {
+      "previous": 6,
+      "target": 6,
+      "level": 6
+    }
+  ],
+  "apply_answer": [
+    {
+      "start": 0.5,
+      "kind": "english",
+      "correct": true,
+      "score": 0.65
+    },
+    {
+      "start": 0.5,
+      "kind": "subject",
+      "correct": false,
+      "score": 0.3
+    },
+    {
+      "start": 0.95,
+      "kind": "english",
+      "correct": true,
+      "score": 1.0
+    },
+    {
+      "start": 0.1,
+      "kind": "english",
+      "correct": false,
+      "score": 0.0
+    }
+  ],
+  "sentence": [
+    {
+      "_why": "no glossary terms -> level 4",
+      "terms": [],
+      "scores": {},
+      "level": 4,
+      "explain": false
+    },
+    {
+      "_why": "unscored term uses the default 0.3 -> level 4, but does not glow",
+      "terms": [
+        "momentum"
+      ],
+      "scores": {},
+      "level": 4,
+      "explain": false
+    },
+    {
+      "_why": "weakest english term decides; subject below 0.4 glows",
+      "terms": [
+        "force",
+        "momentum"
+      ],
+      "scores": {
+        "force": {
+          "subject_score": 0.8,
+          "english_score": 0.9,
+          "subject_attempts": 0,
+          "english_attempts": 3
+        },
+        "momentum": {
+          "subject_score": 0.39,
+          "english_score": 0.2,
+          "subject_attempts": 1,
+          "english_attempts": 1
+        }
+      },
+      "level": 2,
+      "explain": true
+    },
+    {
+      "_why": "subject exactly 0.4 does not glow",
+      "terms": [
+        "force"
+      ],
+      "scores": {
+        "force": {
+          "subject_score": 0.4,
+          "english_score": 0.9,
+          "subject_attempts": 0,
+          "english_attempts": 3
+        }
+      },
+      "level": 6,
+      "explain": false
+    }
+  ]
+}
