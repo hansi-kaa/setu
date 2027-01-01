@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 from . import llm, persistence, prompts
 from .config import AI_TIMEOUT_S, DEFAULT_CHAPTER, SCAN_BUDGET_S, SCAN_READ_TIMEOUT_S, SCAN_TIMEOUT_S
 from .content import IndexedChapter, load_chapter
-from .glossary_lock import check_sentence, nearest_valid_level
+from .glossary_lock import check_sentence, join_marathi_endings, nearest_valid_level
 from .schemas import ExplainOut, GlossaryEntry, HelpMode, ScanOut, Sentence, WriteChange, WriteOut
 
 log = logging.getLogger("setu.ai")
@@ -255,7 +255,7 @@ def _scan_fallback(lang: str, reason: str) -> ScanOut:
 
 def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
     digest = hashlib.sha256(image).hexdigest()[:16]
-    key = _key("scan", "v3", digest, lang)  # v3: joined Marathi endings (चालीने); v2 had "चाल ने"
+    key = _key("scan", "v4", digest, lang)  # v4: endings repaired after brackets ("चाल (speed) ने"); also drops cached runaway text
     if (hit := _cache_get(key)) is not None:
         res = ScanOut(**hit)
         _scanned.update({s.id: s for s in res.sentences})
@@ -309,6 +309,10 @@ def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
         levels = {6: english[i]}
         if g:
             levels.update({1: g.l1, 2: g.l2, 3: g.l3, 4: g.l4, 5: g.l5})
+            if lang == "mr":  # the model often splits the ending: "चाल (speed) ने" -> "चालीने (speed)"
+                forms = [glossary[t].native(lang) for t in tags[i]]
+                levels[1] = join_marathi_endings(levels[1], forms)
+                levels[2] = join_marathi_endings(levels[2], forms)
         # a model stuck in a loop can return thousands of repeated words: drop any level far longer than the original
         limit = 3 * len(english[i]) + 80
         valid = {
