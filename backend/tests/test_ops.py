@@ -37,9 +37,10 @@ def test_dashboard_needs_teacher_key(monkeypatch):
     from app import main
     main._teacher_fails.clear()
     monkeypatch.delenv("TEACHER_KEY", raising=False)
-    assert c.get("/dashboard").status_code == 401
-    assert c.get("/dashboard", headers={"X-Teacher-Key": "2027"}).status_code == 200  # default PIN
+    # no TEACHER_KEY on the server: refuse everyone (2027 is public in the app's code)
+    assert c.get("/dashboard", headers={"X-Teacher-Key": "2027"}).status_code == 503
     monkeypatch.setenv("TEACHER_KEY", "4821")
+    assert c.get("/dashboard").status_code == 401
     assert c.get("/dashboard", headers={"X-Teacher-Key": "2027"}).status_code == 401
     assert c.get("/dashboard", headers={"X-Teacher-Key": "4821"}).status_code == 200
 
@@ -52,6 +53,15 @@ def test_wrong_teacher_keys_are_limited(monkeypatch):
         assert c.get("/dashboard", params={"key": f"{k:04d}"}).status_code == 401
     assert c.get("/dashboard", params={"key": "4821"}).status_code == 429
     main._teacher_fails.clear()
+
+
+def test_student_lookup_by_code_needs_teacher_key(monkeypatch):
+    from app import main
+    main._teacher_fails.clear()
+    monkeypatch.setenv("TEACHER_KEY", "4821")
+    code = c.post("/students", json={"name": "Meena", "language": "mr", "class": 11}).json()["code"]
+    assert c.get(f"/students/by-code/{code}").status_code == 401
+    assert c.get(f"/students/by-code/{code}", headers={"X-Teacher-Key": "4821"}).status_code == 200
 
 
 def test_export_needs_teacher_key_when_set(monkeypatch):

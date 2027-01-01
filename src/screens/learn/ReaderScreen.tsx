@@ -10,7 +10,7 @@ import { motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import type { Level, Paragraph, Question } from '../../api/types'
-import { useChapter, useExplain, useLevels, useSubmitAnswers } from '../../api/queries'
+import { useChapter, useExplain, useLevels, useProgress, useSubmitAnswers } from '../../api/queries'
 import { BottomSheet, Button, Lottie, Mascot, Screen, XPToast } from '../../components'
 import { XP_PER_CORRECT, XP_PER_LESSON } from '../../config'
 import { cacheLessonAudio } from '../../db/audioCache'
@@ -45,6 +45,13 @@ export function ReaderScreen() {
 
   const { data: chapter, isLoading } = useChapter()
   const { data: levelsRes } = useLevels()
+  const { data: progressAtStart } = useProgress()
+  // terms already in English when this lesson started, so Lesson complete only counts new ones
+  const englishBefore = useRef<string[] | undefined>(undefined)
+  useEffect(() => {
+    if (progressAtStart && englishBefore.current === undefined)
+      englishBefore.current = progressAtStart.terms.filter((tp) => tp.english_score > 0.6).map((tp) => tp.term_id)
+  }, [progressAtStart])
   const explain = useExplain()
   const submit = useSubmitAnswers()
 
@@ -106,6 +113,7 @@ export function ReaderScreen() {
       xpEarned: stats.xp + XP_PER_LESSON,
       correct: stats.correct,
       total: stats.total,
+      englishBefore: englishBefore.current,
     }
     navigate(ROUTES.lessonComplete(lessonId), { replace: true, state })
   }

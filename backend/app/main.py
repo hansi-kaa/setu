@@ -67,6 +67,7 @@ from .schemas import (
 from .store import AnswerRow, Event, now, store
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+log = logging.getLogger("setu.api")
 
 
 @asynccontextmanager
@@ -100,11 +101,13 @@ _teacher_fails: dict[str, deque] = {}
 def _teacher_only(key: str | None, who: str = "") -> None:
     """Class data (dashboard, CSV export) needs the teacher key.
 
-    Set TEACHER_KEY on the server; until it is set the default is 2027, the same as the
-    app's default teacher PIN. Wrong keys are limited to 10 a minute per caller, so a
-    short PIN can't be guessed by trying them all.
+    TEACHER_KEY must be set on the server. Without it nobody gets class data (503): the old
+    default 2027 is public in the app's code. Wrong keys are limited to 10 a minute per
+    caller, so a short PIN can't be guessed by trying them all.
     """
-    want = os.environ.get("TEACHER_KEY") or "2027"
+    want = os.environ.get("TEACHER_KEY", "")
+    if not want:
+        raise HTTPException(503, "TEACHER_KEY is not set on the server")
     q = _teacher_fails.setdefault(who, deque())
     t = time.monotonic()
     while q and t - q[0] > 60:
@@ -213,8 +216,12 @@ def create_student(data: StudentCreate, bg: BackgroundTasks) -> StudentCreated:
 
 
 @app.get("/students/by-code/{code}", response_model=Student)
-def student_by_code(code: str) -> Student:
-    """ADDITION: log back in on a new phone with the student code."""
+def student_by_code(
+    code: str, request: Request, key: str | None = None, x_teacher_key: str | None = Header(None)
+) -> Student:
+    """Teacher only: look a student up by code (name + id). Codes are short and guessable
+    (name + 3 characters), and the student app doesn't use this, so it needs the teacher key."""
+    _teacher_only(key or x_teacher_key, request.client.host if request.client else "")
     st = store.by_code(code)
     if st is None:
         raise HTTPException(404, "no student with that code")
@@ -263,14 +270,24 @@ def post_answers(data: AnswersIn, bg: BackgroundTasks) -> AnswersOut:
     """
     st = _student(data.student_id)
     ich = _chapter(data.chapter_id, st.language)
-    unknown = [a.question_id for a in data.answers if a.question_id not in ich.questions]
+    # Question ids are the same in every language. A student who switched language in the app
+    # (e.g. Assamese -> Hindi for lesson 2) answers questions that their own chapter lacks:
+    # accept those from the other languages' chapters instead of rejecting the whole batch.
+    others = [load_chapter(ich.chapter.chapter_id, lang) for lang in ("hi", "mr", "as") if lang != st.language]
+    questions = {qid: q for c in others if c for qid, q in c.questions.items()} | ich.questions
+    unknown = [a.question_id for a in data.answers if a.question_id not in questions]
     if unknown:
-        raise HTTPException(400, f"unknown question {unknown[0]}")
+        # Skip, don't fail: one bad answer must not block every later answer queued on the phone.
+        log.warning("answers: skipped %d unknown question(s), e.g. %s", len(unknown), unknown[0])
+        data = data.model_copy(update={"answers": [a for a in data.answers if a.question_id in questions]})
     with _lock:
-        return _apply_answers(st, ich, data, bg)
+        return _apply_answers(st, ich, data, bg, questions)
 
 
-def _apply_answers(st: Student, ich: IndexedChapter, data: AnswersIn, bg: BackgroundTasks) -> AnswersOut:
+def _apply_answers(
+    st: Student, ich: IndexedChapter, data: AnswersIn, bg: BackgroundTasks, questions: dict | None = None
+) -> AnswersOut:
+    questions = questions or ich.questions
     scores = store.term_scores[st.id]
     last = store.last_levels[st.id]
     read_paragraphs: set[str] = set()
@@ -278,7 +295,7 @@ def _apply_answers(st: Student, ich: IndexedChapter, data: AnswersIn, bg: Backgr
     for a in sorted(data.answers, key=lambda a: a.answered_at or now()):
         if a.client_id in store.seen_client_ids:
             continue
-        q = ich.questions[a.question_id]
+        q = questions[a.question_id]
         store.seen_client_ids.add(a.client_id)
         pid = ich.paragraph_of.get(q.id)
         if pid and pid not in read_paragraphs:
