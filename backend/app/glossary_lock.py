@@ -39,7 +39,12 @@ class LockResult:
 
 
 def _has_english(text: str, term: str) -> bool:
-    pattern = r"(?<![A-Za-z])" + re.escape(term) + r"(?![A-Za-z])"
+    """The term or its simple plural, as a whole word: force/forces, mass/masses,
+    acceleration/accelerations, velocity/velocities. Same rule as the content pipeline (setu.py)."""
+    alts = [re.escape(term) + r"(?:es|s)?"]
+    if re.search(r"[^aeiou]y$", term, flags=re.IGNORECASE):
+        alts.append(re.escape(term[:-1]) + "ies")
+    pattern = r"(?<![A-Za-z])(?:" + "|".join(alts) + r")(?![A-Za-z])"
     return re.search(pattern, text, flags=re.IGNORECASE) is not None
 
 

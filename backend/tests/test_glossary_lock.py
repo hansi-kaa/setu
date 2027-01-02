@@ -33,3 +33,34 @@ def test_nearest_valid_level_prefers_easier():
     assert nearest_valid_level(4, {3, 5}) == 3
     assert nearest_valid_level(4, {5, 6}) == 5
     assert nearest_valid_level(4, set()) is None
+
+
+def test_english_term_accepts_simple_plurals():
+    from app.glossary_lock import _has_english
+    assert _has_english("Two equal forces act on it.", "force")
+    assert _has_english("The masses are equal.", "mass")
+    assert _has_english("Both accelerations are small.", "acceleration")
+    assert _has_english("Their velocities differ.", "velocity")
+    assert _has_english("A net force acts.", "net force")
+    # still a whole word: no match inside other words
+    assert not _has_english("He was forceful.", "force")
+    assert not _has_english("The massive truck stopped.", "mass")
+
+
+def test_all_lesson_sentences_pass_the_lock():
+    """Every Hindi, Marathi and Assamese lesson sentence passes at all 6 levels (was 54/58: 'forces')."""
+    import json
+    from pathlib import Path
+    from app.schemas import GlossaryEntry
+    root = Path(__file__).resolve().parents[2] / "content"
+    failing = []
+    for lang in ["hi", "mr", "as"]:
+        d = json.loads((root / f"chapter_{lang}.json").read_text(encoding="utf-8"))
+        g = {e["id"]: GlossaryEntry(**e) for e in d["glossary"]}
+        for lesson in d["lessons"]:
+            for p in lesson["paragraphs"]:
+                for s in p["sentences"]:
+                    levels = {int(k): v for k, v in s["levels"].items()}
+                    if not check_sentence(levels, s["terms"], g, lang).ok:
+                        failing.append(f"{lang}:{s['id']}")
+    assert failing == []
