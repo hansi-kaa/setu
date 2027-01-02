@@ -56,7 +56,7 @@ Shared component docs: **COMPONENTS.md**.
 | Lesson loop | `/lesson/:id` | read → subject Q → English Q per paragraph; tap = easier, hold = listen, bulb = Explain |
 | Writing dial | `/write` | pick exam question, write in any language mix, dial = Hints / Rewrite / Score |
 | Scan | `/scan` → `/scan/result` | camera/gallery, drag-to-crop, shrinks photo to ≤1600 px before upload |
-| Teacher dashboard | `/teacher` | PIN gate (`VITE_TEACHER_PIN`, default 2027); auto-refresh 15 s; sorted by who needs help |
+| Teacher dashboard | `/teacher` | PIN checked by the server (`TEACHER_KEY` on Render; mock mode only uses `VITE_TEACHER_PIN`, default 2027); auto-refresh 15 s; sorted by who needs help |
 | Component demo | `/dev` | every shared component + reset demo data |
 
 Exam questions for the Writing dial live in `src/api/fixtures/exam_questions.ts` (the API has no list endpoint yet).

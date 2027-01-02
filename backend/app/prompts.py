@@ -96,7 +96,8 @@ L2 to L5 use the English form exactly:
 {glossary}
 Official terms still take normal {lang_name} grammar. In Marathi, join the case ending to the
 word as one word: चाल -> चालीने / चालीचा, वेग -> वेगाने, बल -> बलाला. Never write the ending as a
-separate word (wrong: "चाल ने", "बल ला").
+separate word (wrong: "चाल ने", "बल ला"). In L2 the bracket goes after the whole word:
+"चालीने (speed)". In L3 keep English verbs in their base form: "roll करतो", not "rolls करतो".
 
 Never swap two physics terms: each English term keeps its own {lang_name} form from the
 glossary (for example "speed" and "velocity" are different words and must stay different).

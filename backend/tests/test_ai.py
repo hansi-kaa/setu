@@ -246,7 +246,8 @@ def test_scan_rejects_detached_marathi_ending(monkeypatch):
     r = c.post("/scan", data={"student_id": sid, "lang": "mr"},
                files={"image": ("m.jpg", b"endings", "image/jpeg")}).json()
     lv = r["sentences"][0]["levels"]
-    assert lv["1"] == fixed["l1"] and calls.count("_LevelsLLM") == 2
+    # the split ending is repaired in place, so no second Gemini call is needed
+    assert lv["1"] == fixed["l1"] and calls.count("_LevelsLLM") == 1
     assert lv["3"] == first["l3"]  # English "speed ने" at L3 is code-mixed style, not checked
 
 
@@ -257,3 +258,30 @@ def test_hindi_postpositions_stay_separate():
     assert check_sentence({1: "नदी 5 मीटर प्रति मिनट की चाल से बहती है।"}, ["speed"], g, "hi").ok
     assert not check_sentence({1: "नदी या चाल ने वाहते."}, ["speed"], g, "mr").ok
     assert check_sentence({1: "नदी या चालीने वाहते."}, ["speed"], g, "mr").ok
+
+
+def test_scan_repairs_ending_split_by_bracket(monkeypatch):
+    """Live 1 Jan: L1 and L2 both came back as "स्थिर चाल (speed) ने रोल करतो" (L1 fell back to L2)."""
+    english = ["A ball rolls on a smooth floor with a constant speed."]
+    item = {"index": 0,
+            "l1": "एक चेंडू गुळगुळीत जमिनीवर एका स्थिर चाल ने रोल करतो.",
+            "l2": "एक चेंडू गुळगुळीत जमिनीवर एका स्थिर चाल (speed) ने रोल करतो.",
+            "l3": "एक ball smooth floor वर constant speed ने roll करतो.",
+            "l4": "A ball rolls on a smooth floor with a constant speed (चाल).",
+            "l5": "A ball rolls on a smooth floor at a constant speed."}
+    fake(monkeypatch, {"_ScanRead": {"sentences": english}, "_LevelsLLM": {"items": [item]}})
+    sid = _student()
+    lv = c.post("/scan", data={"student_id": sid, "lang": "mr"},
+                files={"image": ("b.jpg", b"ball", "image/jpeg")}).json()["sentences"][0]["levels"]
+    assert lv["1"] == "एक चेंडू गुळगुळीत जमिनीवर एका स्थिर चालीने रोल करतो."
+    assert lv["2"] == "एक चेंडू गुळगुळीत जमिनीवर एका स्थिर चालीने (speed) रोल करतो."
+
+
+def test_join_marathi_endings_other_terms():
+    from app.glossary_lock import join_marathi_endings as j
+    forms = ["चाल", "बल", "परिणामी बल", "वेग", "संवेग", "त्वरण"]
+    assert j("परिणामी बल मुळे", forms) == "परिणामी बलामुळे"
+    assert j("वेग (velocity) च्या दिशेने", forms) == "वेगाच्या (velocity) दिशेने"
+    assert j("त्वरण त बदल", forms) == "त्वरणात बदल"
+    assert j("संवेग ही सदिश राशी आहे", forms) == "संवेग ही सदिश राशी आहे"  # ही is not an ending here
+    assert j("चालीने जातो", forms) == "चालीने जातो"  # already right: unchanged

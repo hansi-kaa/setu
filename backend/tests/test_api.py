@@ -91,3 +91,22 @@ def test_export_has_codes_not_names():
 
 def test_unknown_student_404():
     assert c.get("/students/nope/levels").status_code == 404
+
+
+def test_bad_answer_in_queue_does_not_block_the_rest():
+    """Live: one unsendable answer kept the phone's whole queue stuck (400 on every retry)."""
+    st = _student("Queue")
+    r = c.post("/answers", json={"student_id": st["student_id"], "answers": [
+        {"client_id": "q-bad", "question_id": "no_such_question", "correct": True, "time_ms": 1000},
+        {"client_id": "q-ok", "question_id": "l1p1q2", "correct": True, "time_ms": 1000}]})
+    assert r.status_code == 200 and r.json()["xp"] == 10
+
+
+def test_student_who_switched_language_can_answer_other_lessons():
+    """An Assamese student (1 lesson) who switches to Hindi answers lesson 2 questions."""
+    st = _student("Bina", lang="as")
+    hi = _chapter("hi")
+    qid = hi["lessons"][1]["paragraphs"][0]["questions"][0]["id"]
+    r = c.post("/answers", json={"student_id": st["student_id"], "answers": [
+        {"client_id": "as-l2", "question_id": qid, "correct": True, "time_ms": 1000}]})
+    assert r.status_code == 200 and r.json()["xp"] == 10

@@ -38,10 +38,11 @@ export function LessonCompleteScreen() {
     const lesson = chapter?.lessons.find((l) => l.id === state.lessonId)
     if (!lesson || !progress) return []
     const ids = new Set(lesson.paragraphs.flatMap((p) => p.sentences.flatMap((s) => s.terms)))
+    const before = new Set(state.englishBefore ?? [])
     return progress.terms
-      .filter((tp) => ids.has(tp.term_id) && tp.english_score > ENGLISH_THRESHOLD)
+      .filter((tp) => ids.has(tp.term_id) && tp.english_score > ENGLISH_THRESHOLD && !before.has(tp.term_id))
       .map((tp) => chapter?.glossary.find((g) => g.id === tp.term_id)?.en ?? tp.term_id)
-  }, [chapter, progress, state.lessonId])
+  }, [chapter, progress, state.lessonId, state.englishBefore])
 
   const xpShown = useCountUp(state.xpEarned ?? 0, { delay: 400 })
   const accShown = useCountUp(accuracy, { delay: 600, duration: 1000 })

@@ -151,7 +151,14 @@ export function ScanScreen() {
       {inputs}
       <p className="mb-3 text-base text-muted">Drag the corners around the paragraph you want to read.</p>
       <CropBox src={photo} rect={rect} onChange={setRect} imgRef={imgRef} />
-      {problem && <p role="alert" className="mt-3 text-center font-bold text-danger">{problem}</p>}
+      {problem && (
+        <div className="mt-3 flex flex-col items-center gap-2 text-center">
+          <p role="alert" className="font-bold text-danger">{problem}</p>
+          <Button variant="secondary" disabled={!online} onClick={send}>
+            {t('retry', lang)}
+          </Button>
+        </div>
+      )}
     </Screen>
   )
 }

@@ -39,7 +39,12 @@ class LockResult:
 
 
 def _has_english(text: str, term: str) -> bool:
-    pattern = r"(?<![A-Za-z])" + re.escape(term) + r"(?![A-Za-z])"
+    """The term or its simple plural, as a whole word: force/forces, mass/masses,
+    acceleration/accelerations, velocity/velocities. Same rule as the content pipeline (setu.py)."""
+    alts = [re.escape(term) + r"(?:es|s)?"]
+    if re.search(r"[^aeiou]y$", term, flags=re.IGNORECASE):
+        alts.append(re.escape(term[:-1]) + "ies")
+    pattern = r"(?<![A-Za-z])(?:" + "|".join(alts) + r")(?![A-Za-z])"
     return re.search(pattern, text, flags=re.IGNORECASE) is not None
 
 
@@ -55,10 +60,36 @@ def _has_native(text: str, form: str) -> bool:
 _MR_DETACHED = r"(?:ने|ला|ना|चा|ची|चे|च्या|त|मध्ये|मुळे|वर|शी|पेक्षा|साठी|कडे|हून)"  # not ही: "संवेग ही सदिश राशी आहे" is correct
 
 
+_DEV = r"\u0900-\u097F"
+_BRACKET = r"(\s*\([^)]*\))?"  # L2 puts the English term in brackets: "चाल (speed) ने"
+_MR_OBLIQUE = {"चाल": "चाली"}  # feminine; the other glossary words take -ा (बल -> बला, वेग -> वेगा)
+_HALANT_OR_VOWEL_SIGN = re.compile(r"[\u093E-\u094D\u0962\u0963]$")
+
+
+def _detached_pattern(form: str) -> re.Pattern:
+    return re.compile(r"(?<![" + _DEV + r"])" + re.escape(form) + _BRACKET + r"\s+" + _MR_DETACHED + r"(?![" + _DEV + r"])")
+
+
 def _detached_ending(text: str, form: str, lang: str) -> bool:
     if lang != "mr" or not form:
         return False
-    return re.search(re.escape(form) + r"\s+" + _MR_DETACHED + r"(?![\u0900-\u097F])", text) is not None
+    return _detached_pattern(form).search(text) is not None
+
+
+def join_marathi_endings(text: str, forms: list[str]) -> str:
+    """Repair "चाल ने" -> "चालीने" and "चाल (speed) ने" -> "चालीने (speed)" for locked Marathi terms.
+    Deterministic, so a level doesn't have to fall back just because the model split the ending."""
+    for form in sorted(filter(None, forms), key=len, reverse=True):
+        last = form.split()[-1]
+        if last in _MR_OBLIQUE:
+            oblique = form[: -len(last)] + _MR_OBLIQUE[last]
+        elif _HALANT_OR_VOWEL_SIGN.search(form):
+            oblique = form  # ends in a vowel sign: the ending just attaches
+        else:
+            oblique = form + "ा"  # बल -> बला, वेग -> वेगा, घर्षण -> घर्षणा
+        text = _detached_pattern(form).sub(
+            lambda m: oblique + m.group(0)[len(form) + len(m.group(1) or ""):].lstrip() + (m.group(1) or ""), text)
+    return text
 
 
 def check_sentence(

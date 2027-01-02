@@ -27,4 +27,6 @@ export interface LessonCompleteState {
   xpEarned: number
   correct: number
   total: number
+  /** Term ids already above the English threshold when the lesson started (so they aren't "moved" again). */
+  englishBefore?: string[]
 }

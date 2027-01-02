@@ -28,7 +28,7 @@ type Status = 'done' | 'current' | 'locked'
 
 /** Horizontal offsets (px) that make the path wind left and right. */
 const OFFSETS = [0, 64, 92, 64, 0, -64, -92, -64]
-const ROW = 136
+const ROW = 168 // room for a 2-line title under each circle (long Marathi titles overlapped the next one)
 const NODE = 80
 
 export function HomeScreen() {
@@ -230,7 +230,7 @@ function PathNode({
   }
 
   return (
-    <li className="absolute flex flex-col items-center" style={{ left: x - 70, top: y - NODE / 2, width: 140 }}>
+    <li className="absolute flex flex-col items-center" style={{ left: x - 75, top: y - NODE / 2, width: 150 }}>
       {status === 'current' && (
         <>
           <motion.span
@@ -265,7 +265,7 @@ function PathNode({
       </motion.button>
       <span
         className={cn(
-          'mt-3 max-w-[140px] rounded-full px-3 py-0.5 text-center text-base font-bold',
+          'mt-3 line-clamp-2 max-w-[150px] rounded-2xl px-3 py-0.5 text-center text-sm font-bold leading-tight',
           status === 'locked' ? 'bg-surface/70 text-muted' : 'bg-surface text-ink shadow-[0_2px_0_var(--color-line)]',
         )}
       >
